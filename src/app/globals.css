@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.21 0.02 265);
+  --muted: oklch(0.955 0.005 260);
+  --muted-foreground: oklch(0.45 0.02 265);
+  --card: oklch(1 0 0);
+  --border: oklch(0.9 0.006 260);
+  --primary: oklch(0.5 0.19 265);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.95 0.04 265);
+  --destructive: oklch(0.55 0.2 25);
+  --success: oklch(0.52 0.13 155);
+  --ring: oklch(0.6 0.17 265);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.17 0.015 265);
+    --foreground: oklch(0.96 0.005 260);
+    --muted: oklch(0.24 0.015 265);
+    --muted-foreground: oklch(0.72 0.015 265);
+    --card: oklch(0.21 0.015 265);
+    --border: oklch(0.3 0.015 265);
+    --primary: oklch(0.7 0.15 265);
+    --primary-foreground: oklch(0.17 0.015 265);
+    --accent: oklch(0.28 0.05 265);
+    --destructive: oklch(0.7 0.17 25);
+    --success: oklch(0.75 0.13 155);
+    --ring: oklch(0.72 0.14 265);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+}
+
+@keyframes highlight {
+  from {
+    background-color: var(--accent);
+  }
+  to {
+    background-color: var(--card);
+  }
+}
+
+.animate-highlight {
+  animation: highlight 2.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
